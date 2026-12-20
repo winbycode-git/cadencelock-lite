@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CadenceLock — Keystroke Rhythm Authenticator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>CADENCELOCK // LITE</h1>
+      <p>Biometric Keystroke Rhythm Authenticator</p>
+    </header>
+
+    <!-- ENROLLMENT SECTION -->
+    <section class="card" aria-labelledby="enroll-title">
+      <div class="card-header">
+        <h2 id="enroll-title">01. ENROLLMENT</h2>
+        <span id="enroll-badge" class="badge">NOT ENROLLED</span>
+      </div>
+      <form id="enroll-form">
+        <label for="enroll-phrase">Target Passphrase (min 4 chars)</label>
+        <input type="text" id="enroll-phrase" value="script wars 2026" required minlength="4" />
+
+        <label for="enroll-input">Type Passphrase (<span id="enroll-step">1</span>/3) &amp; Press Enter</label>
+        <input type="text" id="enroll-input" autocomplete="off" placeholder="Start typing rhythm..." />
+
+        <div class="actions">
+          <button type="submit">Record Sample</button>
+          <button type="button" id="reset-profile" class="secondary">Reset Profile</button>
+        </div>
+        <output id="enroll-status" role="status"></output>
+      </form>
+    </section>
+
+    <!-- VERIFICATION SECTION -->
+    <section class="card" aria-labelledby="verify-title">
+      <div class="card-header">
+        <h2 id="verify-title">02. UNLOCK / VERIFICATION</h2>
+        <label class="toggle">
+          <input type="checkbox" id="normalized-mode" />
+          <span>Normalized Rhythm Mode</span>
+        </label>
+      </div>
+
+      <form id="verify-form">
+        <div class="slider-group">
+          <label for="tolerance-slider">
+            Tolerance Window: <strong><span id="tolerance-val">60</span> ms</strong>
+            (Min Score: <strong><span id="min-score-val">75</span>%</strong>)
+          </label>
+          <input type="range" id="tolerance-slider" min="20" max="150" value="60" />
+        </div>
+
+        <label for="verify-input">Type Enrolled Passphrase &amp; Press Enter</label>
+        <input type="text" id="verify-input" autocomplete="off" placeholder="Enter passphrase to unlock..." disabled />
+
+        <button type="submit" id="verify-btn" disabled>Verify Cadence</button>
+        <output id="verify-result" class="result-box" role="status">Enroll a passphrase first.</output>
+      </form>
+
+      <!-- VISUAL CADENCE BAR -->
+      <div class="cadence-panel">
+        <h3>LIVE CADENCE COMPARISON (Expected vs. Actual)</h3>
+        <div id="cadence-bars" class="bars-container"></div>
+      </div>
+
+      <!-- ATTEMPT HISTORY -->
+      <div class="history-panel">
+        <h3>RECENT ATTEMPTS (Last 5)</h3>
+        <ul id="history-list"></ul>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
