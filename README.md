@@ -75,6 +75,21 @@ inputEl.addEventListener("keydown", (e) => {
 
   if (e.key.length === 1) {
     if (inputEl.value.length === 0) currentTimes.length = 0;
+
+
+
+    ---
+
+    
+### Question 02
+> *Open your scoring function. If the saved gap between two keys is 200ms and I type it in 300ms, what exact score does your code give me, and what changes when I drag the tolerance slider?*
+
+In Strict Millisecond Mode inside `computeSimilarity()` (`app.js`):
+
+```javascript
+const diff = Math.abs(expectedDeltas[i] - actualDeltas[i]);
+const charScore = Math.max(0, 1 - diff / toleranceMs);
+
     currentTimes.push(performance.now());
     setTimestamps(currentTimes);
     if (onLiveUpdate) onLiveUpdate();
